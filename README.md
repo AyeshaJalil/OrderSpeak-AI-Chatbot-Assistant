@@ -1,4 +1,4 @@
-# OrderSpeak AI
+# OrderSpeak AI Chatbot Assistant
 
 OrderSpeak helps Pakistani grocery retailers turn a message into a wholesale order. A shopkeeper can ask for last week’s order with twice as much oil, check the new bill and confirm it before any demo stock is reserved.
 
