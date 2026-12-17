@@ -2,6 +2,9 @@
 // Local prototype server. It is deliberately bound to loopback and holds one demo retailer in memory.
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const E=require('./engine');
+const voice=import('./local.mjs').then(({localStore,handleNotes})=>({
+  handleNotes, bucket:localStore(path.join(require('node:os').homedir(),'.orderspeak-demo','voice-notes'))
+}));
 const key=process.env.GROQ_API_KEY,model=process.env.GROQ_CHAT_MODEL;
 const port=Number(process.env.PORT||8787);
 let state=E.createState();E.intro(state);state.mode='server';
@@ -34,6 +37,17 @@ const server=http.createServer(async(req,res)=>{
  try{
   // Protect the local demo against cross-origin writes. Only same-origin browser requests are accepted.
   if(req.method==='POST'&&req.headers.origin&&req.headers.origin!=='http://'+req.headers.host)return out(res,403,{error:'Cross-origin request rejected.'});
+  if(p==='/voice.html'&&req.method==='GET'){
+   const page=fs.readFileSync(path.join(__dirname,'voice.html'),'utf8').replace('data-storage="browser"','data-storage="node"');
+   res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Permissions-Policy':'microphone=(self), camera=()'});
+   return res.end(page);
+  }
+  if(p==='/api/voice-notes'||p.startsWith('/api/voice-notes/')){
+   if(!['127.0.0.1','localhost'].includes((req.headers.host||'').split(':')[0]))return out(res,403,{error:'Local access only.'});
+   if(['PUT','DELETE'].includes(req.method)&&req.headers.origin&&req.headers.origin!=='http://'+req.headers.host)return out(res,403,{error:'Cross-origin request rejected.'});
+   const {handleNotes,bucket}=await voice;
+   try {return await handleNotes(req,res,bucket)}catch{return out(res,503,{error:'Could not access the local voice inbox. Check local storage.'})}
+  }
   if(req.method==='GET'&&assets[p]){let [f,type]=assets[p];let content=fs.readFileSync(path.join(__dirname,f));if(p==='/')content=content.toString().replace('<html lang="en">','<html lang="en" data-server="true">');res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store'});return res.end(content)}
   if(req.method==='GET'&&p==='/api/config')return out(res,200,{ai:!!(key&&model),voice:!!key});
   if(req.method==='GET'&&p==='/api/state')return out(res,200,E.view(state));

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en" data-storage="browser">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f8f7">
+<title>OrderSpeak AI · Voice orders</title>
+<style>
+:root{font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#162f2a;background:#f4f7f6;--muted:#526963;--line:#dfe8e4;--teal:#006a52;--pale:#e5f5ee;--dark:#123f34}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}button,a,input,select{font:inherit}button,a{touch-action:manipulation}button{background:none;cursor:pointer;color:inherit;border:0;font-weight:600;padding:0}button:disabled{cursor:default;opacity:.5}button:focus-visible,a:focus-visible,audio:focus-visible{outline:3px solid #23ad91;outline-offset:4px}[hidden]{display:none!important}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sitehead{background:white;border-bottom:1px solid var(--line)}
+.topline,.brand,nav,.profile,.panelhead,.segment,.author,.tools,.message,.actions,.waveRow,.capture,.pick,.center,.smallfoot,.stamp,.receipt{display:flex;align-items:center}
+.topline{max-width:1120px;margin:auto;padding:17px 32px;justify-content:space-between;gap:18px}.brand{gap:10px;letter-spacing:-.9px;font-size:22px;font-weight:750;line-height:1.2;white-space:nowrap}.brand em{font-style:normal;color:var(--teal)}.logo{display:grid;place-items:center;background:var(--teal);color:white;width:39px;height:39px;border-radius:13px 13px 13px 4px}.logo svg{width:27px;height:27px;stroke-width:2.1}
+nav{background:#f0f4f2;padding:4px;border-radius:13px;gap:3px;border:1px solid #e8eeeb}.segment{justify-content:center;gap:8px;border:1px solid transparent;color:#546963;padding:8px 16px;border-radius:9px;font-size:14px;white-space:nowrap}.segment svg{width:17px;height:17px}.segment[aria-pressed=true]{box-shadow:0 2px 4px #173f3320;background:white;border-color:#e2ebe7;color:#04543f}
+main{margin:clamp(14px,4vh,44px) auto 14px;max-width:758px;padding:0 20px}
+.surface{background:white;border:1px solid #dce6e1;box-shadow:0 5px 26px #1a47380a;border-radius:23px;overflow:hidden;display:flex;flex-direction:column;height:clamp(565px,calc(100dvh - 198px),820px)}
+.panelhead{padding:20px 24px;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}.profile{gap:13px}.avatar{width:46px;height:46px;border-radius:15px;background:var(--pale);color:#07654e;display:grid;place-items:center;flex:none}.avatar svg{width:25px;height:25px}.profile h1{font-size:19px;letter-spacing:-.48px;line-height:1.3}.sub{font-size:14px;color:var(--muted);margin-top:2px}.refresh{width:38px;height:38px;display:grid;place-items:center;color:var(--muted);border-radius:10px}.refresh:hover,.tool:hover{background:#eef5f2}.refresh svg{width:18px;height:18px}
+#feed{overflow:auto;flex:1;min-height:0;padding:22px 25px 16px;background:linear-gradient(#fcfefd,#f8fbfa);scrollbar-width:thin;overscroll-behavior:contain}.day{color:#687973;text-align:center;font-size:13px;margin:0 0 22px;font-weight:500}.message{gap:12px;align-items:flex-start;margin-bottom:14px}.message .logo{width:32px;height:32px;border-radius:10px 10px 10px 4px;flex:none}.message .logo svg{width:22px;height:22px}
+.bubble{padding:15px 18px;background:white;border:1px solid #e0e9e5;border-radius:5px 18px 18px;max-width:475px;box-shadow:0 2px 4px #24492d03;overflow-wrap:anywhere}.welcome p+p{margin-top:6px;color:#415953}.example{margin-top:13px;padding:9px 13px;border-left:3px solid #6dbaa2;background:#f1f8f4;border-radius:0 9px 9px 0;color:#254e40}.example small{display:block;font-size:13px;color:var(--muted);margin-bottom:2px}.example span{font-size:15px}.note{max-width:min(92%,406px);margin:14px 0 14px auto;border-radius:18px 5px 18px 18px;padding:13px 16px;background:#dff4e9;color:#0c4839;border:1px solid #d0e9dc}
+.note.received{background:white;color:#1b352d;margin-left:0;margin-right:auto;border-radius:6px 18px 18px 18px;max-width:100%}.author{justify-content:space-between;gap:8px;font-size:15px;font-weight:600;flex-wrap:wrap}.stamp{font-size:13px;color:#486656;gap:5px;font-weight:400}.stamp svg{width:15px;height:15px}audio{display:block;width:100%;height:41px;margin:10px 0 6px;max-width:100%}.tools{justify-content:space-between;gap:4px;flex-wrap:wrap;font-size:13px;color:#415c51}.tool{display:inline-flex;align-items:center;gap:4px;padding:5px 6px;border-radius:6px;color:#205342;font-size:14px;font-weight:550;text-decoration:none}.tool svg{width:16px;height:16px}.tool.danger{color:#a12d2d}.receipt{flex-wrap:wrap;gap:6px 12px;font-size:15px}.inboxlink{text-decoration:underline;text-underline-offset:3px;color:var(--teal);font-size:14px}.center{justify-content:center;text-align:center;flex-direction:column;gap:9px;max-width:310px;margin:13% auto;color:var(--muted)}.center h2{font-size:18px;color:var(--dark)}
+#composer{border-top:1px solid var(--line);padding:21px 20px 18px;background:white;text-align:center}.waveRow{gap:25px;justify-content:center}.bars{display:flex;width:min(21vw,134px);height:48px;justify-content:space-between;align-items:center;gap:3px;mask-image:linear-gradient(90deg,#0000,#000 70%)}.bars:last-child{transform:rotate(180deg)}.bars i{display:block;width:4px;min-height:3px;background:#83c7b0;border-radius:6px}.capture{width:74px;height:74px;color:white;background:var(--teal);justify-content:center;border-radius:50%;box-shadow:0 0 0 7px #e6f5ef,0 6px 12px #00593c20;flex:none;transition:background .15s}.capture:hover{background:#004e3c}.capture svg{width:34px;height:34px}.recordLabel{margin:16px 0 1px;font-size:17px;font-weight:650;letter-spacing:-.3px}.pick,.actions,.smallfoot{justify-content:center;gap:9px;flex-wrap:wrap}.pick{font-size:14px;color:var(--muted)}.pick button{display:inline-flex;align-items:center;gap:5px;padding:6px;color:var(--teal)}.pick svg{width:17px;height:17px}.pick button:hover{text-decoration:underline}.pick .sep{color:#93ada3}
+#preview audio{width:min(100%,440px);margin:12px auto}#meter{display:block;width:min(420px,100%);height:48px;margin:5px auto}.timer{font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:.5px}.timer::before{content:"";display:inline-block;vertical-align:middle;width:10px;height:10px;margin-right:10px;background:#cf4339;border-radius:100%}.actions button,.solid{border:1px solid var(--line);border-radius:12px;min-height:44px;padding:10px 17px;display:inline-flex;gap:9px;align-items:center;justify-content:center;font-size:15px}.actions .primary,.solid{color:white;background:var(--teal);border-color:var(--teal)}.primary:hover,.solid:hover{background:#004d3a}.actions #stop{background:#a72f29;color:white;border-color:#a72f29}.actions svg{width:18px;height:18px}.smallfoot{font-size:13px;color:#556b61;margin:13px auto 0;text-align:center;gap:6px}.smallfoot svg{width:15px;height:15px}#alert{font-size:14px;background:#fff4e6;color:#703d00;padding:11px 16px;text-align:left;border-top:1px solid #f7deba}.filehint{font-size:14px;color:var(--muted);margin-top:8px}.reviewTitle{font-size:16px;font-weight:600}.hintbar{padding:20px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}.hintbar button{margin-left:6px}
+dialog{border:none;border-radius:18px;width:min(410px,92vw);padding:24px;color:#162f2a;box-shadow:0 12px 55px #173f3320}dialog::backdrop{background:#102c2490}dialog h2{font-size:20px}dialog p{margin:10px 0 20px}dialog .actions{justify-content:flex-end}dialog #erase{background:#a72f29;color:white}
+@media(max-width:610px){.topline{flex-direction:column;padding:13px 15px;gap:12px}.brand{font-size:21px;align-self:flex-start}.brand .logo{width:33px;height:33px}.brand .logo svg{width:24px;height:24px}nav{width:100%}.segment{flex:1;padding:8px 4px;gap:6px;font-size:14px}main{padding:0;margin:0}.surface{height:calc(100dvh - 173px);min-height:500px;border-width:0 0 1px;border-radius:0;box-shadow:none}.panelhead{padding:13px 16px}.profile{gap:10px}.profile h1{font-size:17px}.profile .avatar{width:39px;height:39px;border-radius:12px}.sub{font-size:13px}#feed{padding:17px 14px 10px}.day{margin-bottom:14px}.message{gap:8px}.bubble{padding:12px 14px}.example{margin-top:10px;padding:8px 10px}.note{max-width:97%}#composer{padding:17px 13px 13px}.capture{width:64px;height:64px}.capture svg{width:29px;height:29px}.waveRow{gap:16px}.recordLabel{margin-top:12px}.smallfoot{margin:10px 8px;padding-bottom:env(safe-area-inset-bottom)}.bars{gap:2px}.actions button{padding:9px 12px}.brand{align-self:center}}
+@media(max-height:755px){.day{display:none}#feed{padding-top:12px}.example{margin-top:8px}#composer{padding:16px 12px 10px}.recordLabel{margin-top:10px}.capture{width:59px;height:59px}.capture svg{width:28px;height:28px}.surface{min-height:480px}}
+</style>
+</head>
+<body>
+<header class="sitehead"><div class="topline">
+<div class="brand"><span class="logo" data-icon="brand"></span><span>OrderSpeak <em>AI</em></span></div>
+<nav aria-label="Demo views">
+<button class="segment" id="shop" aria-pressed="true"><span data-icon="mic"></span>Retailer</button>
+<button class="segment" id="inbox" aria-pressed="false"><span data-icon="inbox"></span>Distributor inbox</button>
+</nav></div></header>
+<main>
+<div class="surface">
+<section class="panelhead"><div class="profile"><div class="avatar" id="storeIcon" data-icon="store"></div><div><h1 id="heading">Voice orders</h1><p class="sub" id="subtitle">Ahmed General Store</p></div></div>
+<button id="refresh" class="refresh" aria-label="Refresh notes" title="Refresh notes" data-icon="refresh"></button></section>
+<section id="feed" aria-label="Conversation" tabindex="0"></section>
+<p role="alert" id="alert" hidden></p>
+<section id="composer" aria-label="Record a voice note">
+<div id="idle"><div class="waveRow"><div class="bars" aria-hidden="true"></div>
+<button class="capture" id="record" title="Record voice note" aria-label="Record voice note" data-icon="mic"></button>
+<div class="bars" aria-hidden="true"></div></div>
+<p class="recordLabel"><button id="tap">Tap to record</button></p>
+<div class="pick"><span>Up to 1 minute</span><span class="sep">·</span><button id="upload"><span data-icon="clip"></span>Upload audio</button></div>
+<input type="file" id="file" hidden accept="audio/*,.m4a,.aac,.opus,.webm,.mp3,.wav,.ogg,.flac">
+</div>
+<div id="waiting" hidden><p>Allow microphone access to start recording.</p><div class="pick"><button id="abort">Cancel</button></div></div>
+<div id="recording" hidden><strong class="timer" id="elapsed">0:00</strong><canvas width="720" height="80" id="meter" aria-hidden="true"></canvas><div class="actions"><button id="cancel">Discard</button><button id="stop"><span data-icon="stop"></span>Stop recording</button></div></div>
+<div id="preview" hidden><p class="reviewTitle">Review your voice note</p><audio controls id="listen" preload="metadata"></audio><div class="actions"><button id="discard">Discard</button><button id="send" class="primary"><span data-icon="send"></span><span id="sendText">Send voice note</span></button></div><p class="filehint" id="sendHint"></p></div>
+</section>
+<section class="hintbar" id="inboxFooter" hidden>Voice notes are requests. No stock is reserved. <button class="inboxlink" id="back">Back to retailer</button></section>
+</div>
+<div class="smallfoot"><span data-icon="lock"></span><span id="scope"></span></div>
+<div class="smallfoot" id="outside" hidden><a target="_blank" rel="noopener" id="outsideLink" class="inboxlink">Open in a new tab to use the microphone</a></div>
+<div id="feedback" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden"></div>
+</main>
+<dialog id="dialog"><h2>Delete this voice note?</h2><p>This removes the recording from the retailer chat and distributor inbox.</p><div class="actions"><button id="keep">Keep note</button><button id="erase">Delete note</button></div></dialog>
+<style>[data-icon]:not(.avatar):not(.logo):not(button){display:inline-flex;align-items:center;justify-content:center}</style>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const paths={
+ brand:'<path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/>',
+ mic:'<rect x="8" y="2" width="8" height="14" rx="4"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3"/>',
+ store:'<path d="M4 11v10h16V11M2 9l2-6h16l2 6M2 9a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0M8 21v-6h5v6M7 9l1-6m4 6V3m5 6-1-6"/>',
+ clip:'<path d="m20 11-8.5 8.5a5.3 5.3 0 0 1-7.5-7.5l9-9a3.5 3.5 0 0 1 5 5l-9 9a1.75 1.75 0 0 1-2.5-2.5l8-8"/>',
+ inbox:'<path d="m3 12 3-8h12l3 8v8H3zM3 12h5l2 3h4l2-3h5"/>',
+ refresh:'<path d="M20 10a8 8 0 1 0-1.5 7M20 4v6h-6"/>',
+ lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/>',
+ send:'<path d="m3 4 18 8-18 8 3-8-3-8Zm3 8h15"/>',
+ stop:'<rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/>',
+ check:'<path d="m4 12 5 5L20 6"/>',
+ download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
+ trash:'<path d="M4 6h16m-3 0-.8 14H7.8L7 6m2-3h6m-5 7v6m4-6v6"/>'
+};
+function icon(node,key){node.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[key]+'</svg>'}
+function make(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n}
+function glyph(key,cls){const n=make('span',cls);icon(n,key);return n}
+function control(label,fn,cls){const b=make('button',cls,label);b.type='button';b.onclick=fn;return b}
+document.querySelectorAll('[data-icon]').forEach(n=>icon(n,n.dataset.icon));
+for(const n of document.querySelectorAll('.bars'))for(const h of [6,14,9,21,10,25,16,38,18,30,14,21,44,24,11,22,14,8,16]){const bar=make('i');bar.style.height=h+'px';n.append(bar)}
+const mode=document.documentElement.dataset.storage,local=mode==='browser',hosted=mode==='hosted';
+const endpoint='/api/voice-notes',maxBytes=10*1024*1024;
+let inbox=location.hash==='#inbox',items=[],phase='idle',draft=null,discardURL=null,active=null,attempt=0,revision=0,removeId='',loading=false;
+let urls=[],refreshAgain=false;
+const fmt=new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+function announce(t){$('feedback').textContent=t}
+function warn(t=''){$('alert').textContent=t;$('alert').hidden=!t}
+function stage(next){
+ phase=next;
+ for(const id of ['idle','waiting','recording','preview'])$(id).hidden=(next==='sending'?'preview':next)!==id;
+ $('send').disabled=$('discard').disabled=next==='sending';
+ $('sendText').textContent=next==='sending'?'Sending…':'Send voice note';
+ $('inbox').disabled=['waiting','recording','sending'].includes(next);
+ $('sendHint').textContent=local?'Saved to the demo inbox in this browser only.':'Sends the audio to this demo’s distributor inbox.';
+}
+$('scope').textContent=local?'Local demo · Notes stay in this browser':hosted?'Private demo · Both views belong to your account':'Local server · Both views use this computer';
+if(self!==top){$('outside').hidden=false;$('outsideLink').href=location.href.split('#')[0]}
+const audioTypes={webm:'audio/webm',mp3:'audio/mpeg',m4a:'audio/mp4',mp4:'audio/mp4',ogg:'audio/ogg',opus:'audio/ogg',wav:'audio/wav',flac:'audio/flac',aac:'audio/aac'};
+function mimeFor(file){
+ const raw=(file.type||'').split(';')[0].toLowerCase();
+ return ({'audio/x-wav':'audio/wav','audio/wave':'audio/wav','audio/x-m4a':'audio/mp4','audio/mp3':'audio/mpeg','audio/x-flac':'audio/flac','audio/opus':'audio/ogg'})[raw]|| (Object.values(audioTypes).includes(raw)?raw:audioTypes[(file.name||'').split('.').pop().toLowerCase()]);
+}
+function extension(mime){return Object.keys(audioTypes).find(k=>audioTypes[k]===mime)||'webm'}
+function id(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')}
+let database;
+function db(){
+ if(!database)database=new Promise((resolve,reject)=>{
+   const open=indexedDB.open('orderspeak-voice-v1',1);
+   open.onupgradeneeded=()=>open.result.createObjectStore('notes',{keyPath:'id'});
+   open.onsuccess=()=>resolve(open.result);
+   open.onerror=()=>reject(new Error('Browser storage is unavailable. Open this file in a normal Chrome tab.'));
+ });
+ return database;
+}
+async function useStore(kind,operation){
+ const d=await db();
+ return new Promise((resolve,reject)=>{
+   const tx=d.transaction('notes',kind),op=operation(tx.objectStore('notes'));
+   tx.oncomplete=()=>resolve(op.result);
+   tx.onabort=()=>reject(new Error('Could not save the recording. Check browser storage or free up space.'));
+ });
+}
+async function api(path='',method='GET',body=null){
+ const c=new AbortController(),timer=setTimeout(()=>c.abort(),35000);
+ try{
+  const res=await fetch(endpoint+path,{method,body,cache:'no-store',headers:{'X-OrderSpeak':'voice-v1',...(body?{'Content-Type':body.type}:{})},signal:c.signal});
+  const result=await res.json().catch(()=>null);
+  if(!res.ok||!result)throw new Error(result?.error||'The voice inbox is unavailable. Reopen the full website and try again.');
+  return result;
+ }catch(e){if(e.name==='AbortError'||e.name==='TypeError')throw new Error('Connection interrupted. Check your connection and retry.');throw e}
+ finally{clearTimeout(timer)}
+}
+async function saveNote(note){
+ if(local){await useStore('readwrite',s=>s.put(note));return note}
+ const result=await api('/'+note.id,'PUT',note.blob);
+ if(!result.note||result.note.id!==note.id)throw new Error('Receipt unavailable. Please retry this same note.');
+ return result.note;
+}
+function release(){urls.forEach(u=>URL.revokeObjectURL(u));urls=[]}
+function bubble(cls){const row=make('div','message');const b=make('div','bubble '+cls);row.append(glyph('brand','logo'),b);$('feed').append(row);return b}
+function view(){
+ const feed=$('feed');feed.replaceChildren();release();
+ $('shop').setAttribute('aria-pressed',String(!inbox));$('inbox').setAttribute('aria-pressed',String(inbox));
+ $('heading').textContent=inbox?'Distributor inbox':'Voice orders';
+ $('subtitle').textContent=inbox?items.length+' voice note'+(items.length===1?'':'s')+' from Ahmed General Store':'Ahmed General Store · Retailer';
+ icon($('storeIcon'),inbox?'inbox':'store');
+ $('composer').hidden=inbox;$('inboxFooter').hidden=!inbox;
+ if(!inbox){
+  if(!items.length)feed.append(make('div','day','Today'));
+  const b=bubble('welcome');
+  b.append(make('p','','Assalamualaikum! What would you like to order?'),make('p','','Record your items and quantities in Urdu or English. You can listen before sending.'));
+  if(!items.length){const eg=make('div','example');eg.append(make('small','','Try saying'),make('span','','“Do carton Dalda oil aur paanch packet cheeni bhej dein.”'));b.append(eg)}
+ }else if(!items.length){
+  const msg=make('div','center');msg.append(glyph('inbox','avatar'),make('h2','','No voice notes yet'),make('p','','Send a recording from the retailer view to hear it here.'),control('Open retailer view',()=>switchView(false),'solid'));feed.append(msg);
+ }
+ const ordered=[...items].sort((a,b)=>(inbox?-1:1)*(a.created-b.created));
+ for(const item of ordered){
+  const src=local?URL.createObjectURL(item.blob):endpoint+'/'+item.id;
+  if(local)urls.push(src);
+  const row=make('article',inbox?'note received':'note');
+  const top=make('div','author',inbox?'Ahmed General Store':'Voice note');
+  const time=make('span','stamp');time.append(glyph('check'),make('span','',fmt.format(new Date(item.created))));top.append(time);
+  const audio=make('audio');audio.controls=true;audio.preload='none';audio.src=src;
+  audio.setAttribute('aria-label','Voice note from '+fmt.format(new Date(item.created)));
+  audio.onerror=()=>{if(row.isConnected)warn('Playback failed. Refresh the inbox or download the voice note to play it on your device.')};
+  const tools=make('div','tools'),download=make('a','tool');download.href=src;download.download='OrderSpeak-'+item.id.slice(0,8)+'.'+extension(item.type);download.append(glyph('download'),make('span','','Download'));
+  const remove=control('',()=>{removeId=item.id;$('dialog').showModal()},'tool danger');remove.append(glyph('trash'),make('span','','Delete'));
+  tools.append(download,remove);row.append(top,audio,tools);feed.append(row);
+ }
+ if(!inbox&&items.length){
+  const response=bubble('receipt');response.append(make('span','',local?'Saved in this browser’s demo inbox.':'Voice note received in the distributor inbox.'),control('Open inbox',()=>switchView(true),'inboxlink'));
+ }
+ feed.scrollTop=inbox?0:feed.scrollHeight;
+}
+function switchView(next){
+ if(['waiting','recording','sending'].includes(phase))return;
+ $('listen').pause();inbox=next;warn();view();load();
+}
+async function load(manual=false){
+ if(loading){refreshAgain=true;return}
+ loading=true;const v=revision;
+ try{
+  const fetched=local?await useStore('readonly',s=>s.getAll()):(await api()).notes;
+  if(v!==revision)return;
+  if(!Array.isArray(fetched))throw new Error('Could not read the voice inbox.');
+  const diff=fetched.map(n=>n.id).sort().join()!==items.map(n=>n.id).sort().join();
+  if(diff||manual){items=fetched;view()}
+  if(manual){warn();announce('Inbox refreshed')}
+ }catch(e){if(v===revision)warn(e.message)}
+ finally{loading=false;if(refreshAgain){refreshAgain=false;load()}}
+}
+$('keep').onclick=()=>$('dialog').close();
+$('erase').onclick=async()=>{
+ $('erase').disabled=true;
+ try{
+  if(local)await useStore('readwrite',s=>s.delete(removeId));else await api('/'+removeId,'DELETE');
+  revision++;items=items.filter(n=>n.id!==removeId);view();warn();announce('Note deleted');
+ }catch(e){warn(e.message)}
+ finally{$('dialog').close();$('erase').disabled=false}
+};
+function clearDraft(){
+ $('listen').pause();$('listen').removeAttribute('src');$('listen').load();
+ if(discardURL)URL.revokeObjectURL(discardURL);discardURL=null;draft=null;
+}
+function review(blob){
+ const type=mimeFor(blob);
+ if(!type||!blob.size||blob.size>maxBytes){stage('idle');warn('Choose a non-empty audio file up to 10 MB, such as M4A, WebM, MP3 or WAV.');return}
+ const normalized=blob.slice(0,blob.size,type);
+ clearDraft();draft={id:id(),blob:normalized,type,created:Date.now()};
+ discardURL=URL.createObjectURL(normalized);$('listen').src=discardURL;
+ stage('preview');announce('Recording ready. Play it or send your note.');
+}
+$('listen').onerror=()=>{if(draft)warn('This browser could not play the preview. Try recording again or use an MP3 or WAV file.')};
+$('discard').onclick=()=>{if(phase!=='preview')return;clearDraft();warn();stage('idle');$('record').focus()};
+$('send').onclick=async()=>{
+ if(phase!=='preview'||!draft)return;
+ $('listen').pause();stage('sending');warn();
+ try{
+  const note=await saveNote(draft);revision++;
+  items=items.filter(n=>n.id!==note.id);items.push(note);
+  clearDraft();stage('idle');view();announce('Voice note saved in the distributor inbox.');load();
+ }catch(e){stage('preview');warn(e.message+' Your recording is still here.')}
+};
+$('upload').onclick=()=>{warn();$('file').click()};
+$('file').onchange=()=>{const f=$('file').files[0];$('file').value='';if(f&&phase==='idle')review(f)};
+function releaseStream(ctx){
+ clearInterval(ctx.tick);clearTimeout(ctx.cap);
+ ctx.stream?.getTracks().forEach(track=>track.stop());
+ if(ctx.audio&&ctx.audio.state!=='closed')ctx.audio.close().catch(()=>{});
+}
+function stop(drop=false){
+ attempt++;
+ const ctx=active;
+ if(!ctx){stage('idle');return}
+ if(ctx.done)return;
+ ctx.done=true;ctx.drop=drop;
+ $('stop').disabled=$('cancel').disabled=true;
+ if(ctx.rec&&ctx.rec.state!=='inactive')ctx.rec.stop();
+ releaseStream(ctx);
+ if(drop){active=null;stage('idle')}
+}
+function visualize(ctx){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  const ac=ctx.audio=new AC();ac.resume().catch(()=>{});
+  ctx.scope=ac.createAnalyser();ctx.scope.fftSize=512;
+  ac.createMediaStreamSource(ctx.stream).connect(ctx.scope);
+  ctx.buf=new Uint8Array(ctx.scope.fftSize);
+ }catch{}
+ const levels=new Array(80).fill(0);
+ const pen=$('meter').getContext('2d');
+ ctx.tick=setInterval(()=>{
+   const t=Math.floor((Date.now()-ctx.start)/1000);
+   $('elapsed').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+   if(!pen||!ctx.scope)return;
+   ctx.scope.getByteTimeDomainData(ctx.buf);
+   let peak=0;for(const x of ctx.buf)peak=Math.max(peak,Math.abs(x-128));
+   levels.push(peak);levels.shift();pen.clearRect(0,0,720,80);pen.fillStyle='#007658';
+   levels.forEach((x,i)=>{const h=Math.min(76,4+x*1.75);pen.fillRect(i*9+2,40-h/2,5,h)});
+ },70);
+}
+function micError(err){
+ if(!window.isSecureContext||self!==top)return 'Open the full site in a new Chrome or Edge tab, allow the microphone, or upload an audio file.';
+ if(['NotAllowedError','SecurityError'].includes(err.name))return 'Microphone access is blocked. Use the site controls beside the address bar to allow Microphone, then reload. You can also upload audio.';
+ if(err.name==='NotFoundError')return 'No microphone found. Connect a microphone or choose Upload audio.';
+ if(err.name==='NotReadableError')return 'The microphone is busy or blocked by your device. Close other recording apps or upload audio.';
+ return 'Recording is unavailable in this browser. Try a new Chrome or Edge tab, or choose Upload audio.';
+}
+async function record(){
+ if(phase!=='idle'||inbox)return;
+ warn();const token=++attempt;stage('waiting');
+ let stream;
+ try{
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw new Error('Unsupported');
+  stream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
+  if(token!==attempt){stream.getTracks().forEach(t=>t.stop());return}
+  const pref=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported?.(t));
+  let rec;
+  try{rec=pref?new MediaRecorder(stream,{mimeType:pref}):new MediaRecorder(stream)}catch{rec=new MediaRecorder(stream)}
+  const ctx={stream,rec,chunks:[],done:false,start:Date.now(),size:0};active=ctx;
+  rec.ondataavailable=e=>{if(e.data.size){ctx.chunks.push(e.data);ctx.size+=e.data.size;if(ctx.size>maxBytes&&active===ctx)stop()}};
+  rec.onerror=()=>{if(active!==ctx)return;stop(true);warn('Recording failed. Please record again or upload audio.')};
+  rec.onstop=()=>{
+   releaseStream(ctx);if(ctx.drop||active!==ctx)return;
+   active=null;
+   review(new Blob(ctx.chunks,{type:rec.mimeType||ctx.chunks[0]?.type||pref||'audio/webm'}));
+  };
+  stream.getAudioTracks()[0].onended=()=>{if(active===ctx&&!ctx.done)stop()};
+  rec.start(500);stage('recording');$('stop').disabled=$('cancel').disabled=false;$('elapsed').textContent='0:00';
+  ctx.cap=setTimeout(()=>{if(ctx===active)stop()},60000);visualize(ctx);announce('Recording started');
+ }catch(e){
+  if(token!==attempt)return;
+  if(active){stop(true)}else stream?.getTracks().forEach(t=>t.stop());
+  stage('idle');warn(micError(e));
+ }
+}
+$('record').onclick=$('tap').onclick=record;
+$('cancel').onclick=$('abort').onclick=()=>{stop(true);warn()};
+$('stop').onclick=()=>stop();
+$('shop').onclick=$('back').onclick=()=>switchView(false);$('inbox').onclick=()=>switchView(true);
+$('refresh').onclick=()=>load(true);
+document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO')document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()})},true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&phase==='idle')load()});
+window.addEventListener('pagehide',()=>{if(active||phase==='waiting')stop(true)});
+window.addEventListener('beforeunload',e=>{if(draft||phase==='recording'){e.preventDefault();e.returnValue=''}});
+setInterval(()=>{if(inbox&&!document.hidden&&!$('dialog').open)load()},12000);
+stage('idle');view();load();
+})();
+
+</script>
+</body></html>
