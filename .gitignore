@@ -1,0 +1,14 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node and test outputs
+node_modules/
+coverage/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
